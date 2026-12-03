@@ -185,7 +185,7 @@ jobs:
             --set-str SYSTEM_TRUSTED_KEYS "$PWD/certs/oppo-stock-module-cert.pem"
           scripts/config --file out/.config \
             --enable KSU \
-            --enable KSU_TAMPER_SYSCALL_TABLE \
+            --disable KSU_TAMPER_SYSCALL_TABLE \
             --enable KSU_LSM_SECURITY_HOOKS \
             --disable KSU_HACK_ARM64_BRANCH_LINK \
             --disable KSU_DISABLE_32BIT_HOOKS \
@@ -230,7 +230,7 @@ jobs:
           if lost:
               raise SystemExit(1)
           EOF
-          for opt in KSU KSU_TAMPER_SYSCALL_TABLE KSU_LSM_SECURITY_HOOKS KPROBES KRETPROBES KALLSYMS KALLSYMS_ALL EXT4_FS HYBRIDSWAP HYBRIDSWAP_CORE HYBRIDSWAP_SWAPD LTO_CLANG MODVERSIONS; do
+          for opt in KSU KSU_LSM_SECURITY_HOOKS KPROBES KRETPROBES KALLSYMS KALLSYMS_ALL EXT4_FS HYBRIDSWAP HYBRIDSWAP_CORE HYBRIDSWAP_SWAPD LTO_CLANG MODVERSIONS; do
             grep -qx "CONFIG_${opt}=y" out/.config
           done
 
