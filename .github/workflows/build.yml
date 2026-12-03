@@ -192,7 +192,16 @@ jobs:
             --disable KSU_FEATURE_ADBROOT \
             --disable KSU_SHELL_HAS_SU_ALWAYS \
             --disable KPM \
-            --disable KSU_SUSFS \
+            --enable KSU_SUSFS \
+            --enable KSU_SUSFS_SUS_PATH \
+            --enable KSU_SUSFS_SUS_MOUNT \
+            --enable KSU_SUSFS_SUS_KSTAT \
+            --enable KSU_SUSFS_SPOOF_UNAME \
+            --enable KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+            --enable KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG \
+            --enable KSU_SUSFS_OPEN_REDIRECT \
+            --enable KSU_SUSFS_SUS_MAP \
+            --disable KSU_SUSFS_ENABLE_LOG \
             --disable KSU_DEBUG \
             --disable KSU_DISABLE_MANAGER \
             --disable KSU_DISABLE_POLICY \
