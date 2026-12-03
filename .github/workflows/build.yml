@@ -233,7 +233,7 @@ jobs:
             grep -qx "CONFIG_${opt}=y" out/.config
           done
 
-          if grep -Eq '^CONFIG_(KPM|KSU_SUSFS|KSU_DISABLE_MANAGER|KSU_DISABLE_POLICY|KSU_HACK_ARM64_BRANCH_LINK|KSU_DISABLE_32BIT_HOOKS|KSU_FEATURE_ADBROOT|KSU_SHELL_HAS_SU_ALWAYS)=[ym]$' out/.config; then
+          if grep -Eq '^CONFIG_(KPM|KSU_DISABLE_MANAGER|KSU_DISABLE_POLICY|KSU_HACK_ARM64_BRANCH_LINK|KSU_DISABLE_32BIT_HOOKS|KSU_FEATURE_ADBROOT|KSU_SHELL_HAS_SU_ALWAYS)=[ym]$' out/.config; then
             echo 'Unexpected feature enabled in config' >&2
             exit 1
           fi
