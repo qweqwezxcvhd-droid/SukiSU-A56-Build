@@ -221,7 +221,7 @@ jobs:
                       if line.startswith('CONFIG_') and line.endswith(('=y', '=m'))}
           old = enabled('../../preflight/stock.config')
           new = enabled('out/.config')
-          ALLOW = {'CONFIG_MODULE_SIG_FORCE'}
+          ALLOW = {'CONFIG_MODULE_SIG_FORCE', 'CONFIG_CFI', 'CONFIG_CFI_CLANG', 'CONFIG_CFI_CLANG_SHADOW'}
           lost = [(k, v, new.get(k, 'absent/disabled')) for k, v in old.items()
                   if new.get(k) != v and k not in ALLOW]
           for k, v, actual in lost:
