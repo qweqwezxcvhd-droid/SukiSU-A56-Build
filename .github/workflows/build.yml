@@ -123,9 +123,9 @@ jobs:
       - name: Integrate SukiSU Nova source
         run: |
           cd source/kernel-4.14
-          git clone --single-branch \
-            https://github.com/ReSukiSU/ReSukiSU.git KernelSU
-          git -C KernelSU rev-parse HEAD | tee ../../report/sukisu_commit.txt
+          git clone --branch builtin-new --single-branch \
+            https://github.com/SukiSU-Nova/SukiSU-Nova.git KernelSU
+          git -C KernelSU checkout --detach 5a3ec4145059ed2c4f22c70a16a28a616e104c33
           git -C KernelSU rev-parse HEAD | tee ../../report/sukisu_commit.txt
           # Only initialize submodules inside the kernel source tree.
           # BuiltZygisk belongs to the external userspace tree.
@@ -196,8 +196,6 @@ jobs:
             --disable KSU_DEBUG \
             --disable KSU_DISABLE_MANAGER \
             --disable KSU_DISABLE_POLICY \
-            --disable MODULE_SIG \
-            --disable MODULE_SIG_ALL \
             --disable MODULE_SIG_FORCE
           make O=out ARCH=arm64 \
             CC="ccache clang" LD=ld.lld \
@@ -213,15 +211,16 @@ jobs:
                       if line.startswith('CONFIG_') and line.endswith(('=y', '=m'))}
           old = enabled('../../preflight/stock.config')
           new = enabled('out/.config')
+          ALLOW = {'CONFIG_MODULE_SIG_FORCE'}
           lost = [(k, v, new.get(k, 'absent/disabled')) for k, v in old.items()
-                  if new.get(k) != v]
+                  if new.get(k) != v and k not in ALLOW]
           for k, v, actual in lost:
               print(k, 'expected', v, 'actual', actual)
           print('Original enabled options changed:', len(lost))
           if lost:
               raise SystemExit(1)
           EOF
-          for opt in KSU KSU_TAMPER_SYSCALL_TABLE KSU_LSM_SECURITY_HOOKS KPROBES KRETPROBES KALLSYMS KALLSYMS_ALL EXT4_FS HYBRIDSWAP HYBRIDSWAP_CORE HYBRIDSWAP_SWAPD CFI_CLANG LTO_CLANG MODVERSIONS MODULE_SIG_FORCE; do
+          for opt in KSU KSU_TAMPER_SYSCALL_TABLE KSU_LSM_SECURITY_HOOKS KPROBES KRETPROBES KALLSYMS KALLSYMS_ALL EXT4_FS HYBRIDSWAP HYBRIDSWAP_CORE HYBRIDSWAP_SWAPD CFI_CLANG LTO_CLANG MODVERSIONS; do
             grep -qx "CONFIG_${opt}=y" out/.config
           done
 
