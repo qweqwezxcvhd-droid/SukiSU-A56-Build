@@ -123,9 +123,9 @@ jobs:
       - name: Integrate SukiSU Nova source
         run: |
           cd source/kernel-4.14
-          git clone --branch builtin-new --single-branch \
-            https://github.com/SukiSU-Nova/SukiSU-Nova.git KernelSU
-          git -C KernelSU checkout --detach 5a3ec4145059ed2c4f22c70a16a28a616e104c33
+          git clone --single-branch \
+            https://github.com/ReSukiSU/ReSukiSU.git KernelSU
+          git -C KernelSU rev-parse HEAD | tee ../../report/sukisu_commit.txt
           git -C KernelSU rev-parse HEAD | tee ../../report/sukisu_commit.txt
           # Only initialize submodules inside the kernel source tree.
           # BuiltZygisk belongs to the external userspace tree.
@@ -195,7 +195,10 @@ jobs:
             --disable KSU_SUSFS \
             --disable KSU_DEBUG \
             --disable KSU_DISABLE_MANAGER \
-            --disable KSU_DISABLE_POLICY
+            --disable KSU_DISABLE_POLICY \
+            --disable MODULE_SIG \
+            --disable MODULE_SIG_ALL \
+            --disable MODULE_SIG_FORCE
           make O=out ARCH=arm64 \
             CC="ccache clang" LD=ld.lld \
             CLANG_TRIPLE=aarch64-linux-gnu- \
