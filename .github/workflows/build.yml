@@ -202,6 +202,7 @@ jobs:
             --enable KSU_SUSFS_OPEN_REDIRECT \
             --enable KSU_SUSFS_SUS_MAP \
             --disable KSU_SUSFS_ENABLE_LOG \
+            --disable CFI_CLANG \
             --disable KSU_DEBUG \
             --disable KSU_DISABLE_MANAGER \
             --disable KSU_DISABLE_POLICY \
@@ -229,7 +230,7 @@ jobs:
           if lost:
               raise SystemExit(1)
           EOF
-          for opt in KSU KSU_TAMPER_SYSCALL_TABLE KSU_LSM_SECURITY_HOOKS KPROBES KRETPROBES KALLSYMS KALLSYMS_ALL EXT4_FS HYBRIDSWAP HYBRIDSWAP_CORE HYBRIDSWAP_SWAPD CFI_CLANG LTO_CLANG MODVERSIONS; do
+          for opt in KSU KSU_TAMPER_SYSCALL_TABLE KSU_LSM_SECURITY_HOOKS KPROBES KRETPROBES KALLSYMS KALLSYMS_ALL EXT4_FS HYBRIDSWAP HYBRIDSWAP_CORE HYBRIDSWAP_SWAPD LTO_CLANG MODVERSIONS; do
             grep -qx "CONFIG_${opt}=y" out/.config
           done
 
